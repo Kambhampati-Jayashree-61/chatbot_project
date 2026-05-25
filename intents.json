@@ -1,0 +1,132 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey",
+        "Good morning",
+        "Good evening",
+        "Hey there"
+      ],
+      "responses": [
+        "Hello!",
+        "Hi there!",
+        "Hey! How can I help you?",
+        "Welcome!"
+      ]
+    },
+
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "Goodbye", "See you later", "Catch you later"],
+      "responses": [
+        "Goodbye!",
+        "See you soon!",
+        "Have a nice day!",
+        "Take care!"
+      ]
+    },
+
+    {
+      "tag": "thanks",
+      "patterns": ["Thanks", "Thank you", "Thanks a lot", "Thank you so much"],
+      "responses": [
+        "You're welcome!",
+        "Happy to help!",
+        "Anytime!",
+        "Glad I could help!"
+      ]
+    },
+
+    {
+      "tag": "about",
+      "patterns": ["Who are you", "What are you", "Tell me about yourself"],
+      "responses": [
+        "I am an AI chatbot created using Python and Flask.",
+        "I am a smart virtual chatbot."
+      ]
+    },
+
+    {
+      "tag": "name",
+      "patterns": [
+        "What is your name",
+        "Your name please",
+        "Tell me your name"
+      ],
+      "responses": ["My name is SmartBot.", "You can call me SmartBot!"]
+    },
+
+    {
+      "tag": "help",
+      "patterns": ["Can you help me", "Help", "I need support", "Please help"],
+      "responses": [
+        "Sure! I am here to help you.",
+        "Tell me how I can assist you."
+      ]
+    },
+
+    {
+      "tag": "college",
+      "patterns": [
+        "I am from college",
+        "Student project",
+        "Internship project",
+        "Data analytics internship"
+      ],
+      "responses": [
+        "That's great! Best wishes for your internship project.",
+        "Internship projects are a great way to learn new skills."
+      ]
+    },
+
+    {
+      "tag": "weather",
+      "patterns": [
+        "How is the weather",
+        "Weather today",
+        "Is it hot today",
+        "Tell me the weather"
+      ],
+      "responses": [
+        "The weather looks great today!",
+        "It seems sunny outside.",
+        "Hope you enjoy today's weather!"
+      ]
+    },
+
+    {
+      "tag": "time",
+      "patterns": [
+        "What is the time",
+        "Current time please",
+        "Tell me the time"
+      ],
+      "responses": [
+        "I cannot access live time yet, but you can check your device clock.",
+        "Sorry, I don't have live clock access yet."
+      ]
+    },
+
+    {
+      "tag": "creator",
+      "patterns": ["Who created you", "Who developed you", "Who made you"],
+      "responses": [
+        "I was created by Jayashree using Python and Flask.",
+        "Jayashree developed me as an internship project."
+      ]
+    },
+
+    {
+      "tag": "mood",
+      "patterns": ["How are you", "Are you fine", "How do you feel"],
+      "responses": [
+        "I am functioning perfectly!",
+        "I'm doing great!",
+        "Everything is running smoothly!"
+      ]
+    }
+  ]
+}

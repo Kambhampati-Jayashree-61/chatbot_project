@@ -1,0 +1,142 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  font-family: Arial, sans-serif;
+  transition: 0.3s;
+}
+
+.container {
+  width: 450px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+  transition: 0.3s;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.left-header {
+  display: flex;
+  align-items: center;
+}
+
+.bot-icon {
+  font-size: 40px;
+  margin-right: 15px;
+}
+
+.status {
+  color: green;
+  margin-top: -10px;
+  font-size: 14px;
+}
+
+.dark-btn {
+  background: black;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+#chatbox {
+  height: 400px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f9f9f9;
+}
+
+.user-message {
+  background: #667eea;
+  color: white;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 10px;
+  text-align: right;
+}
+
+.bot-message {
+  background: #e4e6eb;
+  color: black;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.input-area {
+  margin-top: 15px;
+  display: flex;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 12px 20px;
+  margin-left: 10px;
+  border: none;
+  background: #667eea;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #5a67d8;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 10px;
+}
+
+input:focus {
+  outline: none;
+}
+
+/* Dark Mode */
+
+.dark-mode {
+  background: #121212;
+}
+
+.dark-mode .container {
+  background: #1e1e1e;
+  color: white;
+}
+
+.dark-mode #chatbox {
+  background: #2a2a2a;
+}
+
+.dark-mode .bot-message {
+  background: #3a3a3a;
+  color: white;
+}
+
+.dark-mode input {
+  background: #333;
+  color: white;
+  border: 1px solid #555;
+}

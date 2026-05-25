@@ -1,0 +1,124 @@
+<!doctype html>
+<html>
+  <head>
+    <title>AI Chatbot</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Header -->
+
+      <div class="header">
+        <div class="left-header">
+          <div class="bot-icon">🤖</div>
+
+          <div>
+            <h1>AI Chatbot</h1>
+
+            <p class="status">Online</p>
+          </div>
+        </div>
+
+        <button class="dark-btn" onclick="toggleDarkMode()">🌙</button>
+      </div>
+
+      <!-- Chat Area -->
+
+      <div id="chatbox"></div>
+
+      <!-- Input Area -->
+
+      <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type your message..." />
+
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("userInput")
+        .addEventListener("keypress", function (event) {
+          if (event.key === "Enter") {
+            sendMessage();
+          }
+        });
+
+      function sendMessage() {
+        let userText = document.getElementById("userInput").value;
+
+        if (userText.trim() === "") return;
+
+        let chatbox = document.getElementById("chatbox");
+
+        // User Message
+
+        chatbox.innerHTML += `
+
+        <div class="user-message">
+            <b>You:</b> ${userText}
+        </div>
+
+    `;
+
+        chatbox.scrollTop = chatbox.scrollHeight;
+
+        fetch("/get", {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+
+          body: "msg=" + userText,
+        })
+          .then((response) => response.json())
+
+          .then((data) => {
+            // Typing Animation
+
+            chatbox.innerHTML += `
+
+            <div class="bot-message" id="typing">
+                Bot is typing...
+            </div>
+
+        `;
+
+            chatbox.scrollTop = chatbox.scrollHeight;
+
+            setTimeout(() => {
+              document.getElementById("typing").remove();
+
+              // Bot Response
+
+              chatbox.innerHTML += `
+
+                <div class="bot-message">
+                    <b>Bot:</b> ${data.response}
+                </div>
+
+            `;
+
+              chatbox.scrollTop = chatbox.scrollHeight;
+            }, 1000);
+          });
+
+        // Clear Input
+
+        document.getElementById("userInput").value = "";
+      }
+
+      // Dark Mode
+
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+      }
+    </script>
+  </body>
+</html>
